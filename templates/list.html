@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Saved Applications - Smart AI Scanner</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: radial-gradient(circle at top left, #1f2937, #020617);
+        color: #e5e7eb;
+        min-height: 100vh;
+      }
+      .sidebar {
+        background: #020617;
+        min-height: 100vh;
+        padding: 1.5rem;
+        color: #e5e7eb;
+      }
+      .card {
+        background: #030712;
+        border: 1px solid #1f2937;
+        border-radius: 1rem;
+      }
+      a.table-link {
+        color: #38bdf8;
+        text-decoration: none;
+      }
+      a.table-link:hover {
+        text-decoration: underline;
+      }
+      .nav-link {
+        color: #e5e7eb;
+      }
+      .nav-link.active {
+        color: #22c55e;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <div class="col-2 sidebar d-flex flex-column gap-4">
+          <div>
+            <h4>Smart AI Scanner</h4>
+            <small class="text-secondary">
+              Handwritten Application Forms Extractor
+            </small>
+          </div>
+          <nav class="nav flex-column">
+            <a href="{{ url_for('upload_page') }}" class="nav-link">
+              Upload
+            </a>
+            <a href="{{ url_for('list_docs') }}" class="nav-link active">
+              Saved Docs
+            </a>
+          </nav>
+          <div class="mt-auto text-secondary small">
+            &copy; 2025 AI OCR Analyzer
+          </div>
+        </div>
+
+        <!-- Main -->
+        <div class="col-10 py-4 px-5">
+          <h2 class="mb-3">Saved Applications</h2>
+
+          {% with messages = get_flashed_messages() %}
+          {% if messages %}
+          <div class="alert alert-info">
+            {% for msg in messages %}
+            <div>{{ msg }}</div>
+            {% endfor %}
+          </div>
+          {% endif %}
+          {% endwith %}
+
+          <div class="card p-4">
+            {% if rows|length == 0 %}
+            <p class="text-secondary">No applications saved yet.</p>
+            {% else %}
+            <div class="table-responsive">
+              <table class="table table-dark table-striped align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Applicant Name</th>
+                    <th>Application ID</th>
+                    <th>Subject</th>
+                    <th>Uploaded At</th>
+                    <th>View</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for row in rows %}
+                  <tr>
+                    <td>{{ row.id }}</td>
+                    <td>{{ row.applicant_name or '-' }}</td>
+                    <td>{{ row.application_id or '-' }}</td>
+                    <td>{{ row.subject or '-' }}</td>
+                    <td>{{ row.uploaded_at }}</td>
+                    <td>
+                      <a
+                        href="{{ url_for('view_doc', doc_id=row.id) }}"
+                        class="table-link"
+                      >
+                        Open
+                      </a>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
